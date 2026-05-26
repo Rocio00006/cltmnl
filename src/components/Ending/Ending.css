@@ -1,0 +1,268 @@
+/* ─────────────────────────────────────────────
+   Variables
+───────────────────────────────────────────── */
+:root {
+  --end-yellow:   #f5f0a8;
+  --end-yellow-dk:#e8e080;
+  --end-brown:    #5a3a42;
+  --end-brown-dk: #3d2028;
+  --end-rose:     #c97880;
+  --font:         'Cormorant Garamond', Georgia, serif;
+}
+
+/* ─────────────────────────────────────────────
+   Root
+───────────────────────────────────────────── */
+.ending-root {
+  min-height: 100dvh;
+  width: 100%;
+  background: linear-gradient(170deg, #f8f4b0 0%, var(--end-yellow) 50%, #ede888 100%);
+  font-family: var(--font);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ─────────────────────────────────────────────
+   Sakura petals
+───────────────────────────────────────────── */
+.ending-petals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.ending-petal {
+  position: absolute;
+  top: -30px;
+  width: var(--size);
+  height: var(--size);
+  /* Simple 5-petal flower shape via clip-path */
+  background: radial-gradient(circle at 50% 60%, #f4b8c8 20%, #e8909e 60%, #d87080 100%);
+  clip-path: polygon(
+    50% 0%, 61% 35%, 98% 35%, 68% 57%,
+    79% 91%, 50% 70%, 21% 91%, 32% 57%,
+    2%  35%, 39% 35%
+  );
+  animation: petal-fall linear infinite both;
+  transform-origin: center center;
+}
+
+@keyframes petal-fall {
+  0% {
+    transform: translateY(0) translateX(0) rotate(var(--rotate)) scale(1);
+    opacity: 0;
+  }
+  5% { opacity: 1; }
+  90% { opacity: 0.8; }
+  100% {
+    transform: translateY(110vh) translateX(var(--drift)) rotate(calc(var(--rotate) + 360deg)) scale(0.7);
+    opacity: 0;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   Content wrapper
+───────────────────────────────────────────── */
+.ending-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 2rem 1.5rem;
+  width: min(420px, 92vw);
+}
+
+/* ─────────────────────────────────────────────
+   Totoro
+───────────────────────────────────────────── */
+.ending-totoro {
+  opacity: 0;
+  transform: translateY(-120px) scale(0.8);
+}
+
+@keyframes totoro-drop {
+  0%   { opacity: 0;   transform: translateY(-140px) scale(0.8); }
+  55%  { opacity: 1;   transform: translateY(14px)   scale(1.05); }
+  70%  { transform: translateY(-8px) scale(0.97); }
+  82%  { transform: translateY(5px)  scale(1.02); }
+  92%  { transform: translateY(-3px) scale(0.99); }
+  100% { opacity: 1;   transform: translateY(0) scale(1); }
+}
+
+.ending-totoro--in {
+  animation: totoro-drop 0.9s cubic-bezier(0.34, 1.15, 0.64, 1) forwards;
+}
+
+.ending-totoro__img {
+  width: min(220px, 56vw);
+  display: block;
+  filter: drop-shadow(0 12px 28px rgba(80,60,50,0.18));
+}
+
+@media (min-width: 768px) {
+  .ending-totoro__img { width: min(260px, 34vw); }
+}
+
+/* ─────────────────────────────────────────────
+   Divider
+───────────────────────────────────────────── */
+.ending-divider {
+  width: 100%;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.ending-divider--in { opacity: 1; }
+
+.ending-divider__svg {
+  width: 100%;
+  height: 20px;
+  display: block;
+}
+
+/* Draw the path with stroke-dashoffset */
+.ending-divider__path {
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  transition: stroke-dashoffset 0s;
+}
+.ending-divider--in .ending-divider__path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.7s ease 0.1s;
+}
+
+.ending-divider__dot {
+  opacity: 0;
+}
+.ending-divider--in .ending-divider__dot--l { opacity: 1; transition: opacity 0.3s ease 0.6s; }
+.ending-divider--in .ending-divider__dot--r { opacity: 1; transition: opacity 0.3s ease 0.75s; }
+
+/* ─────────────────────────────────────────────
+   "Final" label
+───────────────────────────────────────────── */
+.ending-final-label {
+  font-size: clamp(1.3rem, 5vw, 1.7rem);
+  font-weight: 600;
+  font-style: italic;
+  color: var(--end-brown);
+  margin: 0;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.ending-final-label--in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─────────────────────────────────────────────
+   ENDING stamp letters
+───────────────────────────────────────────── */
+.ending-stamp-row {
+  display: flex;
+  gap: 0.05em;
+  align-items: baseline;
+}
+
+.ending-stamp-letter {
+  font-size: clamp(3rem, 13vw, 5.5rem);
+  font-weight: 900;
+  color: var(--end-brown);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  font-family: 'Georgia', serif;
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(-24px) scale(1.3);
+  text-shadow: none;
+}
+
+@keyframes stamp-drop {
+  0%   { opacity: 0;   transform: translateY(-28px) scale(1.35); }
+  45%  { opacity: 1;   transform: translateY(4px)   scale(0.94); }
+  65%  { transform: translateY(-3px) scale(1.02); }
+  80%  { transform: translateY(2px)  scale(0.99); }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    text-shadow: 2px 3px 0 rgba(90,58,66,0.18);
+  }
+}
+
+.ending-stamp-letter--on {
+  animation: stamp-drop 0.38s cubic-bezier(0.34, 1.2, 0.64, 1) both;
+}
+
+/* ─────────────────────────────────────────────
+   Subtitle
+───────────────────────────────────────────── */
+.ending-subtitle {
+  font-size: clamp(1rem, 3.5vw, 1.25rem);
+  font-weight: 400;
+  color: var(--end-brown);
+  letter-spacing: 0.04em;
+  margin: 0;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.ending-subtitle--in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─────────────────────────────────────────────
+   Restart button
+───────────────────────────────────────────── */
+.ending-restart-btn {
+  margin-top: 0.5rem;
+  font-family: var(--font);
+  font-size: clamp(0.95rem, 3.2vw, 1.1rem);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--end-brown);
+  background: rgba(255,255,255,0.55);
+  border: 1.5px solid var(--end-brown);
+  border-radius: 40px;
+  padding: 0.65em 1.8em;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.ending-restart-btn--in {
+  opacity: 1;
+  transform: translateY(0);
+}
+.ending-restart-btn:hover {
+  background: rgba(255,255,255,0.85);
+  box-shadow: 0 4px 16px rgba(90,58,66,0.15);
+  transform: translateY(-2px);
+}
+.ending-restart-btn:active {
+  transform: translateY(1px);
+}
+
+/* ─────────────────────────────────────────────
+   Reduced motion
+───────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
